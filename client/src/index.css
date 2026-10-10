@@ -1,162 +1,256 @@
+/*
+  DESIGN SYSTEM FOUNDATION — Modern Editorial Portfolio
+  Colors, typography, keyframes, utilities
+*/
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..14.5,400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ── COLOR PALETTE ── */
+/*
+  Light mode editorial: ivory paper, deep navy ink, gold accent, stone muted
+  Dark mode editorial: warm charcoal, cream text, refined gold, cool gray accents
+*/
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --background: hsl(38, 40%, 97%);
+  --foreground: hsl(220, 15%, 15%);
+  --muted: hsl(40, 12%, 94%);
+  --muted-foreground: hsl(215, 12%, 40%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --popover-foreground: hsl(220, 15%, 15%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(60, 4.8%, 95.9%);
-  --secondary-foreground: hsl(24, 9.8%, 10%);
-  --accent: hsl(60, 4.8%, 95.9%);
-  --accent-foreground: hsl(24, 9.8%, 10%);
-  --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
-  --radius: 0.5rem;
-  
-  /* Custom portfolio colors */
-  --navy: hsl(210, 76%, 36%);
-  --charcoal: hsl(215, 16%, 32%);
-  --gold: hsl(45, 93%, 47%);
-  --light-gray: hsl(210, 40%, 98%);
-}
-
-.dark {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
+  --card-foreground: hsl(220, 15%, 15%);
+  --border: hsl(210, 15%, 90%);
+  --input: hsl(210, 15%, 95%);
+  --primary: hsl(42, 92%, 48%);  /* gold */
+  --primary-foreground: hsl(215, 16%, 18%);  /* dark gold */
+  --secondary: hsl(210, 40%, 98%);  /* light gray */
+  --secondary-foreground: hsl(215, 16%, 18%);
+  --destructive: hsl(0, 65%, 55%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
-  --radius: 0.5rem;
+  --ring: hsl(210, 5%, 85%);
+
+  /* Custom portfolio colors — refined */
+  --navy: hsl(215, 45%, 16%);  /* deep ink */
+  --charcoal: hsl(220, 14%, 12%);
+  --gold: hsl(45, 93%, 47%);   /* kept but now primary accent */
+  --light-gray: hsl(210, 20%, 96%);
+  --serif-font: 'Fraunces', ui-serif, system-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+/* Dark mode editorial */
+.dark {
+  --background: hsl(220, 14%, 10%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(220, 12%, 15%);
+  --muted-foreground: hsl(220, 5%, 60%);
+  --popover: hsl(220, 14%, 11%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(220, 14%, 11%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(220, 10%, 18%);
+  --input: hsl(220, 12%, 15%);
+  --primary: hsl(42, 92%, 48%);
+  --primary-foreground: hsl(220, 16%, 18%);
+  --secondary: hsl(220, 12%, 15%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 65%, 55%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(220, 8%, 18%);
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  }
+  --navy: hsl(215, 45%, 16%);
+  --charcoal: hsl(220, 14%, 12%);
+  --gold: hsl(45, 93%, 47%);
+  --light-gray: hsl(220, 14%, 12%);
+}
 
-  html {
-    scroll-behavior: smooth;
+/* ── TYPOGRAPHY ── */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply font-sans antialiased bg-background text-foreground;
+  font-family: var(--serif-font);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Serif-only display utility */
+.font-display {
+  font-family: var(--serif-font);
+}
+
+/* Mono utility */
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Text balance for justified headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ── GLASS & TEXTURE ── */
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-xl;
+}
+
+.glass-dark {
+  @apply bg-black/60 backdrop-blur-md border border-white/10 rounded-xl;
+}
+
+/* Grain / noise overlay utility */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 3.5%;
+  z-index: 10;
+}
+
+/* ── KEYFRAMES ── */
+
+/* Marquee — infinite horizontal scroll */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
 
-@layer utilities {
-  .text-navy {
-    color: var(--navy);
-  }
-  
-  .bg-navy {
-    background-color: var(--navy);
-  }
-  
-  .text-charcoal {
-    color: var(--charcoal);
-  }
-  
-  .bg-charcoal {
-    background-color: var(--charcoal);
-  }
-  
-  .text-gold {
-    color: var(--gold);
-  }
-  
-  .bg-gold {
-    background-color: var(--gold);
-  }
-  
-  .bg-light-gray {
-    background-color: var(--light-gray);
-  }
-  
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-in-out;
-  }
-  
-  .animate-slide-up {
-    animation: slideUp 0.8s ease-out;
-  }
-  
-  .animate-pulse-slow {
-    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
+/* Typewriter caret */
+@keyframes typewriter-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: currentColor; }
+}
 
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+.animate-caret {
+  border-right: 1px solid currentColor;
+  animation: typewriter-caret 1.3s step-end infinite;
+}
+
+/* Subtle float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Card hover lift entrance */
+@keyframes cardLift {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card-lift {
+  animation: cardLift 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll progress bar */
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-progress {
+  animation: progress var(--_scroll-duration, 30s) linear infinite;
+  --_scroll-duration: 30s;
+}
+
+/* Pulsing accent */
+@keyframes goldPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 2s ease-in-out infinite;
+}
+
+/* ── UTILITIES ── */
+
+.bg-navy {
+  background-color: var(--navy);
+}
+
+.bg-gold {
+  background-color: var(--gold);
+}
+
+.bg-charcoal {
+  background-color: var(--charcoal);
+}
+
+.bg-light-gray {
+  background-color: var(--light-gray);
+}
+
+.text-navy {
+  color: var(--navy);
+}
+
+.text-charcoal {
+  color: var(--charcoal);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.text-primary-foreground {
+  color: var(--primary-foreground);
+}
+
+.text-secondary-foreground {
+  color: var(--secondary-foreground);
+}
+
+/* Focus ring */
+.focus-visible:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2;
+}
+
+/* Selection color */
+::selection {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Reduced motion helper */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--light-gray);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--navy);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--charcoal);
-}
+/* Overflow hidden for scrolling containers */
+.overflow-clip { overflow: clip; }
+.overflow-auto { overflow: auto; }

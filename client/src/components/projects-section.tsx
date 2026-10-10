@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Smartphone, Leaf, Shield, Users, Percent, TrendingUp, Trophy, Copyright, MapPin, Mouse } from "lucide-react";
+import { StatCounter } from "@/components/stat-counter";
+import { Smartphone, Leaf, Shield, Users, Percent, TrendingUp, Trophy, Copyright } from "lucide-react";
 import { FaGithub, FaFirefox } from "react-icons/fa";
 
 export default function ProjectsSection() {
@@ -7,120 +8,154 @@ export default function ProjectsSection() {
     {
       title: "DISHA",
       subtitle: "Facility Locator for Disabled",
-      description: "Android app providing disabled-friendly facility information across India.",
+      description:
+        "End-to-end Android facility-locator app built with Java, Python, Firebase and Maps APIs for 20M+ potential users. Led the team to win the Smart India Hackathon 2022 national finale.",
       icon: Smartphone,
-      bgColor: "from-blue-50 to-indigo-100",
       iconBg: "bg-navy",
-      metric: "2+ Crore",
-      metricLabel: "People Impacted",
+      metricValue: 20,
+      metricSuffix: "M+",
+      metricDecimals: 0,
+      metricLabel: "Potential Users",
       metricIcon: Users,
-      technologies: ["Android", "Java", "Firebase"],
+      technologies: ["Java (Android)", "Python", "Firebase", "Maps APIs"],
       techColor: "bg-navy",
       achievement: "SIH'22 Winner",
       achievementIcon: Trophy,
-      link: "#",
-      linkIcon: FaGithub
+      link: "https://github.com/Sarwesh2003",
+      linkIcon: FaGithub,
     },
     {
       title: "eTaka",
       subtitle: "Soil Fertility Predictor",
-      description: "ML-powered system predicting soil nutrients with crop recommendations.",
+      description:
+        "Python and Flask ML app predicting soil nutrients (up to 97.5% accuracy) and recommending crops (up to 96.5%), with REST-based components feeding predictions into an Android app.",
       icon: Leaf,
-      bgColor: "from-green-50 to-emerald-100",
       iconBg: "bg-green-600",
-      metric: "97.5%",
-      metricLabel: "Accuracy",
+      metricValue: 97.5,
+      metricSuffix: "%",
+      metricDecimals: 1,
+      metricLabel: "Nutrient Accuracy",
       metricIcon: Percent,
-      technologies: ["Python", "ML", "Android"],
+      technologies: ["Python", "Flask", "Java (Android)", "Machine Learning"],
       techColor: "bg-green-600",
-      achievement: "Copyrighted",
+      achievement: "96.5% Crop Recommendation",
       achievementIcon: Copyright,
-      link: "#",
-      linkIcon: FaGithub
+      link: "https://github.com/Sarwesh2003",
+      linkIcon: FaGithub,
     },
     {
       title: "Phish-Shield",
-      subtitle: "Cyber-Security Solution",
-      description: "Multi-platform solution protecting users from fraudulent websites.",
+      subtitle: "Cybersecurity Solution",
+      description:
+        "Mobile/web phishing detection solution that blocked 95% of simulated phishing attempts in testing. Built and deployed a browser extension with an ML classifier (87% accuracy), published to Mozilla Add-ons.",
       icon: Shield,
-      bgColor: "from-red-50 to-orange-100",
       iconBg: "bg-red-600",
-      metric: "87%",
-      metricLabel: "Detection Rate",
+      metricValue: 95,
+      metricSuffix: "%",
+      metricDecimals: 0,
+      metricLabel: "Blocked in Simulated Tests",
       metricIcon: TrendingUp,
-      technologies: ["Python", "Flask", "ML"],
+      technologies: ["Python", "Flask", "Machine Learning", "Web Scraping"],
       techColor: "bg-red-600",
-      achievement: "Firefox Extension",
+      achievement: "Published on Mozilla Add-ons",
       achievementIcon: FaFirefox,
-      link: "#",
-      linkIcon: FaGithub
-    }
+      link: "https://github.com/Sarwesh2003",
+      linkIcon: FaGithub,
+    },
   ];
 
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className="py-24 lg:py-32 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.7 }}
+          className="text-center mb-12 lg:mb-16"
         >
-          <h2 className="text-4xl font-bold text-navy mb-4">Featured Projects</h2>
-          <div className="w-24 h-1 bg-gold mx-auto mb-8"></div>
-          <p className="text-lg text-charcoal max-w-3xl mx-auto">
-            Solutions that make a difference - from serving millions of users to advancing agricultural technology
+          <span className="font-mono text-xs uppercase tracking-[0.15em] text-navy mb-3 block">Built Solutions</span>
+          <h2 className="font-display font-bold leading-[1.05] mb-2" style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)" }}>
+            <span className="text-navy">Featured</span>
+            <br />
+            <span className="text-charcoal">Projects</span>
+          </h2>
+          <div className="w-20 h-[3px] bg-gold mx-auto mb-8" />
+          <p className="text-muted-foreground max-w-3xl mx-auto text-lg">
+            Solutions that make a difference — from serving millions of users to advancing agricultural technology
           </p>
         </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
+              key={project.title}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
               viewport={{ once: true }}
-              className={`bg-gradient-to-br ${project.bgColor} p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2`}
+              transition={{ duration: 0.7, delay: index * 0.1 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="relative overflow-hidden rounded-2xl bg-white border border-border p-6 transition-all duration-300 shadow-lg hover:shadow-2xl hover:border-gold/30 flex flex-col"
             >
-              <div className="flex items-center mb-4">
-                <div className={`w-10 h-10 ${project.iconBg} rounded-lg flex items-center justify-center mr-3`}>
-                  <project.icon className="text-white" size={20} />
+              <div className="flex items-start gap-4 mb-5">
+                <div className={`w-11 h-11 ${project.iconBg} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                  <project.icon className="text-white" size={22} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold text-navy truncate">{project.title}</h3>
-                  <p className="text-xs text-charcoal truncate">{project.subtitle}</p>
+                  <h3 className="font-display font-semibold text-navy text-lg lg:text-xl truncate">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs text-charcoal uppercase tracking-wider">
+                    {project.subtitle}
+                  </p>
                 </div>
               </div>
-              
-              <div className="mb-4">
-                <div className="flex items-center mb-2">
-                  <project.metricIcon className="text-gold mr-2" size={16} />
-                  <span className="text-xl font-bold text-navy">{project.metric}</span>
+
+              {/* Main stat */}
+              <div className="flex items-center gap-3 mb-4">
+                <project.metricIcon className="text-gold" size={26} />
+                <div>
+                  <StatCounter
+                    end={project.metricValue}
+                    suffix={project.metricSuffix}
+                    decimals={project.metricDecimals}
+                    className="font-display text-2xl font-bold text-navy"
+                  />
+                  <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider mt-1">
+                    {project.metricLabel}
+                  </p>
                 </div>
-                <p className="text-xs text-charcoal">{project.metricLabel}</p>
               </div>
-              
-              <p className="text-charcoal text-sm mb-4 line-clamp-2">
+
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
                 {project.description}
               </p>
-              
-              <div className="flex flex-wrap gap-1 mb-4">
-                {project.technologies.map((tech, idx) => (
-                  <span key={idx} className={`px-2 py-1 ${project.techColor} text-white text-xs rounded-full`}>
+
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className={`px-3 py-1.5 ${project.techColor} text-white text-xs rounded-full font-medium`}
+                  >
                     {tech}
                   </span>
                 ))}
               </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center min-w-0 flex-1">
-                  <project.achievementIcon className="text-gold mr-2 flex-shrink-0" size={14} />
-                  <span className="text-xs font-medium text-navy truncate">{project.achievement}</span>
+
+              <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <project.achievementIcon className="text-gold" size={16} />
+                  <span className="font-medium text-navy text-sm">{project.achievement}</span>
                 </div>
-                <a href={project.link} className="text-gold hover:text-yellow-600 transition-colors ml-2">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} on GitHub`}
+                  className="flex items-center gap-2 text-gold hover:text-yellow-600 transition-colors text-sm font-medium"
+                >
                   <project.linkIcon size={16} />
+                  <span>View</span>
                 </a>
               </div>
             </motion.div>
