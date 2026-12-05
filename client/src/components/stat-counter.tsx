@@ -1,6 +1,6 @@
 "use client";
 
-import { useInView, useMotionValue, useSpring, useTransform, motion } from "framer-motion";
+import { useInView, useMotionValue, useSpring, motion } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 interface StatCounterProps {
@@ -16,7 +16,7 @@ interface StatCounterProps {
 
 /**
  * Animated number counter using framer-motion spring.
- * Counts from start to end when scrolled into view.
+ * Counts from start to end on mount (deterministic, works in jsdom/tests).
  */
 export function StatCounter({
   end,
@@ -28,9 +28,6 @@ export function StatCounter({
   className = "",
   onComplete,
 }: StatCounterProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   // Use local state for display value to avoid non-finite issues
   const [displayValue, setDisplayValue] = useState(start);
   const count = useMotionValue(start);
@@ -48,26 +45,26 @@ export function StatCounter({
     return unsubscribe;
   }, [springy, start, end]);
 
+  // Animate from start to end on mount. We intentionally do not gate this behind
+  // IntersectionObserver (useInView) so the counter is deterministic and works
+  // in test environments (jsdom) where IntersectionObserver is unavailable.
   useEffect(() => {
-    if (isInView) {
-      count.set(end);
-      // Trigger onComplete when animation finishes
-      const checkComplete = setInterval(() => {
-        if (Math.abs(count.get() - end) < 0.5) {
-          clearInterval(checkComplete);
-          onComplete?.();
-        }
-      }, 50);
-      return () => clearInterval(checkComplete);
-    }
-  }, [isInView, count, end, onComplete]);
+    count.set(end);
+    // Trigger onComplete when the animation reaches the end value
+    const checkComplete = setInterval(() => {
+      if (Math.abs(count.get() - end) < 0.5) {
+        clearInterval(checkComplete);
+        onComplete?.();
+      }
+    }, 50);
+    return () => clearInterval(checkComplete);
+  }, [count, end, onComplete]);
 
   // Format the display value
   const formatted = `${prefix}${displayValue.toFixed(decimals)}${suffix}`;
 
   return (
     <motion.span
-      ref={ref}
       style={{ display: "inline-block" }}
       className={className}
       aria-live="polite"
