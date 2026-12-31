@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, ArrowRight, Mail } from "lucide-react";
 import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
-import professionalPhoto from "@assets/jpmc_pic.jpg";
 import { StatCounter } from "@/components/stat-counter";
+import PhotoSlideshow from "@/components/photo-slideshow";
 
 const roles = [
   "Software Engineer @ JPMorgan",
@@ -202,21 +202,18 @@ export default function HeroSection() {
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
               className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-navy/10 rotate-2 bg-card"
             >
-              <img
-                src={professionalPhoto}
-                alt="Sarwesh Khairnar - Professional Photo"
-                className="w-full aspect-[4/5] object-cover object-top"
-              />
-              <div className="absolute inset-0 ring-4 ring-inset ring-gold/30 rounded-3xl pointer-events-none" />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-charcoal/80 to-transparent p-5 pt-12">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-gold">
-                  Developer by passion & profession
-                </p>
-                <p className="font-display text-lg text-white font-semibold">
-                  Innovating for social impact
-                </p>
-              </div>
+              <PhotoSlideshow />
             </motion.div>
+
+            {/* Caption — separate fixed block below the photo, same card background */}
+            <div className="bg-card p-5 rounded-2xl border border-border shadow-sm mt-4">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-gold">
+                Developer by passion & profession
+              </p>
+              <p className="font-display text-lg text-foreground font-semibold mt-1">
+                Innovating for social impact
+              </p>
+            </div>
 
             {/* Badge stamp — top right */}
             <motion.div
