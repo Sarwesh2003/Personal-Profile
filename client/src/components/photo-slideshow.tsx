@@ -92,6 +92,8 @@ export default function PhotoSlideshow() {
             <img
               src={slide.src}
               alt={slide.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
               className={`w-full h-full object-${slide.objectFit ?? "cover"} object-${slide.objectPosition ?? "top"}`}
             />
           </motion.div>
