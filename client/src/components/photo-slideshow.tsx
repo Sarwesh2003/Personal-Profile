@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
-import professionalPhoto from "@assets/jpmc_pic.jpeg";
+import professionalPhoto from "@assets/jpmc_pic.jpg";
 import photo1 from "@assets/DSC_1213_1752313440174.jpg";
 import photo3 from "@assets/20221125_132738_1752313440174.jpg";
 import photo4 from "@assets/206B8B53-42EB-4295-92B9-42F9F46B8A69.jpeg";
